@@ -1,0 +1,13 @@
+{
+  "name": "charles-plugins",
+  "owner": {
+    "name": "Charles"
+  },
+  "plugins": [
+    {
+      "name": "charles-precision-plugin",
+      "source": "./plugins/charles-precision-plugin",
+      "description": "Strict-by-default Claude Code guidance for precision work, with an opt-in creativity escape hatch"
+    }
+  ]
+}
