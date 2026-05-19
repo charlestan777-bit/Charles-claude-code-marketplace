@@ -1,0 +1,29 @@
+# Hermes M1 Memory Fix - Ollama Modelfile
+# Creates a Hermes variant with a proper context window for M1 Macs.
+#
+# Default Ollama num_ctx is 2048 tokens, which causes Hermes to appear
+# "memoryless" — it fills the window quickly and starts dropping earlier
+# turns. This Modelfile raises the context to 8192, which is safe for
+# M1 Macs with 8 GB unified memory and fits comfortably in 16 GB+.
+#
+# Usage:
+#   ollama create hermes-memory -f Modelfile
+#   ollama run hermes-memory
+
+FROM hermes3
+
+# 8192 tokens keeps the full conversation in view on 8 GB M1.
+# Raise to 16384 if you have 16 GB or more.
+PARAMETER num_ctx 8192
+
+# Keep at least the last 24 tokens of the prompt pinned in KV cache
+# so short follow-ups never evict the system prompt.
+PARAMETER num_keep 24
+
+# Sensible defaults — adjust to taste.
+PARAMETER temperature 0.7
+PARAMETER repeat_penalty 1.1
+
+SYSTEM """You are Hermes, a helpful and knowledgeable assistant.
+You maintain awareness of the full conversation and refer back to earlier
+messages when relevant."""

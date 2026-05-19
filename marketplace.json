@@ -8,6 +8,11 @@
       "name": "charles-precision-plugin",
       "source": "./plugins/charles-precision-plugin",
       "description": "Strict-by-default Claude Code guidance for precision work, with an opt-in creativity escape hatch"
+    },
+    {
+      "name": "hermes-m1-memory-fix",
+      "source": "./plugins/hermes-m1-memory-fix",
+      "description": "Fix Hermes losing conversation memory on M1/M2/M3 Macs by tuning the Ollama context window"
     }
   ]
 }
